@@ -18,7 +18,7 @@ Client-side React application that converts bookmark lists into self-contained d
 npm test               # Run all tests
 npm run lint           # oxlint static analysis
 npm run test:watch     # Watch mode
-npm run test:coverage  # Coverage report (80% minimum on all metrics)
+npm run test:coverage  # Coverage thresholds are configured in vitest.config.js
 npm run test:update-snapshots # Update inline snapshots once (optional test-file filters after --)
 ./build.sh             # Full build: install, lint, tests with coverage, build
 npm run build          # Production build -> index.js / index.css / source maps at repo root
@@ -40,14 +40,7 @@ Tests live in `test/` and run on Vitest with Happy DOM (Node 16+).
 
 ## Architecture
 
-- `index.jsx` (~3,800 lines) — the entire app in one file:
-  - Modal system overriding `window.alert` / `confirm` / `prompt`
-  - Schema parser for the custom markup language
-  - Core components: `CodeBlockWrapper`, `SearchBox`, `PageRead`, `PageEdit`, `SchemaRender`, `SchemaEditor` (Monaco wrapper with textarea fallback), `App`, `PageVersionHistory`, Chrome bookmark import/export pages, backup download page
-  - Utilities: theme toggle, IndexedDB version history, data URL generation, Chrome bookmark file parsing
-- `utils.js` — pure helpers extracted for testability: link/schema line parsing (`parseLinkLine`, `parseSchemaLineType`), search regex building, sorting, tab short-form migration (`migrateSchemaToShortForm`)
-- `sw-nav.js` — service worker using stale-while-revalidate; cache version stamped at build time via a Vite plugin; 7-day TTL
-- `index.scss` — app-specific styles; `common.scss` — shared theme styles kept in sync with the `synle/bashrc` repo (changes must be mirrored there)
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the system map and file responsibilities. Keep `common.scss` changes synchronized with the `synle/bashrc` repo.
 
 ### Schema syntax
 
@@ -71,7 +64,7 @@ Tabs bind by label: short-form `>>>Label` matches its content block (`:::Label`,
 - **NavBeforeLoad + schema cache** — consumer pages loading `index.js?hasCustomNavBeforeLoad=1` supply the schema through a `NavBeforeLoad` DOM event (`renderSchema(newSchema)` callback). Renders are cached stale-while-revalidate in localStorage under `navSchemaCache:<href>`. Cache is disabled for non-http(s) URLs and for `?newNav` / `?loadNav`.
 - **Tab selection persistence** — selected tabs survive refresh via sessionStorage key `navTabSelection`, scoped by stable tab-id suffixes and cleared whenever the schema changes (`App.onSetSchema`). Anonymous generated blocks are not persisted.
 - **CodeBlockWrapper** — collapsible code block, collapsed by default; content over 10 lines shows a preview plus a "Show More" link (the only per-block expand affordance). Alt+\ / Cmd+\ bulk-toggles all blocks via the `NavGenCodeBlockCollapseAll` custom event.
-- **Monaco editor** — loaded from npm (`@monaco-editor/react`) with custom `nav-generator` language and light/dark themes; falls back to textarea if not ready within 5 seconds.
+- **Monaco editor** — loaded from npm (`@monaco-editor/react`) with custom `nav-generator` language and light/dark themes. The editor shows a loading message while it initializes.
 - **Version history** — IndexedDB database `VersionsDB`; snapshots auto-save deduplicated by value; restore via dedicated page.
 
 ## CI/CD

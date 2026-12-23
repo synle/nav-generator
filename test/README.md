@@ -1,6 +1,6 @@
 # Test Suite
 
-Vitest with Happy DOM. Tests cover the pure helpers in `utils.js`, the service worker, and schema behaviors (migration, tabs, nav blocks, caching).
+Vitest with Happy DOM. Tests cover pure helpers in `utils.js`, the service worker, TV/touch mode, and schema behaviors such as migration, tabs, nav blocks, and caching.
 
 ## Test Files
 
@@ -13,13 +13,15 @@ Vitest with Happy DOM. Tests cover the pure helpers in `utils.js`, the service w
 - `nav-schema-cache.test.js` — localStorage schema cache behavior
 - `code-block-collapse-shortcut.test.js` — Alt+\ / Cmd+\ bulk collapse event
 - `index-init.test.js` — app bootstrap smoke test
+- `tv-mode.test.jsx` — URL and storage preferences, Escape shortcut, and initial focus
+- `tv-renderer.test.js` / `tv-schema.test.js` — TV link rendering, dedicated layouts, and directive parsing
 
 ## Running
 
 ```bash
 npm test               # all tests
 npm run test:watch     # watch mode
-npm run test:coverage  # coverage (80% minimum on all metrics)
+npm run test:coverage  # coverage thresholds are configured in vitest.config.js
 npm run test:update-snapshots # update snapshots once; append -- test/utils.test.js to scope
 npm run test:ui        # Vitest UI
 ```
