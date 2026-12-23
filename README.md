@@ -1,8 +1,8 @@
 # Nav Generator
 
-## What is it?
+## Create bookmarkable navigation pages
 
-This application allows you to convert bookmark lists and URLs into self-contained data URLs that you can add to browser bookmarks. It runs entirely on the client and requires no backend.
+This application converts bookmark lists and URLs into bookmarkable `data:` URLs. Each URL embeds its schema and loads the renderer from the hosted site. The app runs in the browser and requires no backend.
 
 The application requires static HTML hosting. The demo is hosted on GitHub Pages.
 
@@ -32,10 +32,9 @@ You can deploy the nav to GitHub Pages. For a quick deployment, use the [GitHub 
 
 - [x] Download schema and bookmark
 - [x] Quick copy to clipboard
-- [x] Supported Version History to prevent accidental edits
-- [x] Uses monaco Text Editor for better visualization
-  - [x] Added syntax highlights
-- [x] Support offline mode to cache the resources
+- [x] Version history saves schema snapshots that users can restore
+- [x] Monaco Editor provides syntax highlighting
+- [x] The service worker caches selected resources for offline use on the hosted app
 - [x] Ability to import and extract links as bookmark for Chrome / Brave / Edge
 
 ### TV / Touch Mode

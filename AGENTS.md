@@ -10,7 +10,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Project Overview
 
-Client-side React application that converts bookmark lists into self-contained data URLs that can be bookmarked in browsers. No backend; everything runs in the browser. Build artifacts are committed to the repo root for GitHub Pages deployment.
+Client-side React application that converts bookmark lists into bookmarkable data URLs. Each URL embeds its schema and loads the renderer from GitHub Pages. No backend; everything runs in the browser. Build artifacts are committed to the repo root for GitHub Pages deployment.
 
 ## Commands
 
@@ -60,7 +60,7 @@ Tabs bind by label: short-form `>>>Label` matches its content block (`:::Label`,
 
 ## Key Concepts
 
-- **Data URLs** — generated pages load CSS/JS from GitHub Pages and embed the schema inline in `<script type='schema'>`; work offline after first load via the service worker.
+- **Data URLs** — generated bookmarks embed the schema and load the renderer from GitHub Pages. They do not store a rendered DOM snapshot. Service-worker caching does not guarantee offline rendering for data URLs.
 - **NavBeforeLoad + schema cache** — consumer pages loading `index.js?hasCustomNavBeforeLoad=1` supply the schema through a `NavBeforeLoad` DOM event (`renderSchema(newSchema)` callback). Renders are cached stale-while-revalidate in localStorage under `navSchemaCache:<href>`. Cache is disabled for non-http(s) URLs and for `?newNav` / `?loadNav`.
 - **Tab selection persistence** — selected tabs survive refresh via sessionStorage key `navTabSelection`, scoped by stable tab-id suffixes and cleared whenever the schema changes (`App.onSetSchema`). Anonymous generated blocks are not persisted.
 - **CodeBlockWrapper** — collapsible code block, collapsed by default; content over 10 lines shows a preview plus a "Show More" link (the only per-block expand affordance). Alt+\ / Cmd+\ bulk-toggles all blocks via the `NavGenCodeBlockCollapseAll` custom event.
@@ -76,5 +76,5 @@ Tabs bind by label: short-form `>>>Label` matches its content block (`:::Label`,
 - Pure JavaScript/JSX — no TypeScript.
 - JSDoc comments are mandatory for all functions, components, and non-trivial code on every change.
 - Custom HTML elements `<load>`, `<tabs>`, `<tab>` are used for styling.
-- `javascript://` links execute via eval().
+- `javascript://` links execute through `new Function()`, not `eval()`.
 - PRs merge with squash only — one commit per PR.

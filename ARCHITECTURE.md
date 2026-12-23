@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-`nav-generator` is a 100% client-side React 19 single-page app. It turns a custom plain-text schema of titles, headers, links, tabs, code blocks, HTML blocks, and nested nav blocks into a self-contained navigation page. The app serializes the output into a `data:text/html,...` URL. A browser bookmark can save the schema, rendered DOM, and renderer snapshot together, without a backend.
+`nav-generator` is a client-side React 19 single-page app. It turns a custom plain-text schema of titles, headers, links, tabs, code blocks, HTML blocks, and nested nav blocks into a navigation page. The app serializes the schema into a `data:text/html,...` URL that loads the renderer. A browser bookmark stores the schema, not a snapshot of the rendered DOM or renderer code.
 
 The app is hosted as a static site on GitHub Pages (`synle.github.io/nav-generator`). At runtime:
 
@@ -11,7 +11,7 @@ The app is hosted as a static site on GitHub Pages (`synle.github.io/nav-generat
 3. `sw-nav.js` registers as a service worker for offline support. Vite stamps a fresh `CACHE_VERSION` into it on every build so activation invalidates old caches.
 4. Short-form tabs (`>>>Label`) bind to matching labeled code, HTML, or nav blocks. Legacy long-form tabs (`>>>Label|tabId`) remain accepted and migrate to short-form on render and save through `migrateSchemaToShortForm` in `utils.js`.
 
-The app has no server, API, or database. Features run in the browser bundle.
+The app has no server or server-side API. Version history uses browser IndexedDB. Features run in the browser.
 
 ## Key Directories
 
@@ -32,7 +32,7 @@ The app has no server, API, or database. Features run in the browser bundle.
 - `dev.sh` — Thin shim around the shared `synle/workflows` development watcher. It watches `*.json *.scss *.jsx *.js` and runs `npm run start`.
 - `tv-mode.js` and `tv-mode-toggle.jsx` — Implement the per-origin TV/touch preference, keyboard shortcut, initial focus behavior, and Settings control.
 - `package.json` — Declares the Vite build and Vitest scripts. It remains `private: true`; runtime dependencies include React 19, Monaco Editor, and Prism.
-- `common.scss` — Shared base styles pulled from `synle/bashrc` during builds. The committed snapshot lets the build proceed if the download fails.
+- `common.scss` — Shared base styles from `synle/bashrc`. `build.sh` attempts to refresh the committed snapshot; the snapshot remains available if the fetch fails.
 
 ## Build & Release Flow
 
