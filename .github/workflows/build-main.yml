@@ -18,6 +18,6 @@ jobs:
       pages: write
       id-token: write
     with:
-      node-version: "24.x"
+      node-version: "24"
       amend-triggering-commit: true
       deploy-to-pages: true
